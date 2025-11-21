@@ -1,0 +1,104 @@
+.quiz-container {
+    width: 100%;
+    height: 100vh;
+    background: #05010f;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Top UI */
+.quiz-top {
+    position: absolute;
+    top: 15px;
+    width: 100%;
+    padding: 0 20px;
+    z-index: 20;
+}
+
+#quizProgress {
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#quizProgress::after {
+    content: "";
+    display: block;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4d2bff, #9d4bff);
+    box-shadow: 0 0 10px #9d4bff;
+    transition: 0.3s;
+}
+
+#quizTimer {
+    color: #b473ff;
+    margin-top: 10px;
+    font-size: 18px;
+    text-shadow: 0 0 10px #7d3cff;
+}
+
+/* Card Stack */
+#quizCardStack {
+    width: 90%;
+    height: 70%;
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.quiz-card {
+    width: 100%;
+    background: #0e0524;
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #7b40ff88;
+    border: 2px solid #7b40ff;
+    position: absolute;
+    transition: 0.35s ease;
+}
+
+/* Swipe gesture */
+.quiz-card.dragging {
+    transition: none;
+}
+
+/* Multiple choice */
+.option {
+    padding: 12px;
+    background: #180a38;
+    border: 1px solid #6c3aff;
+    border-radius: 12px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #2c0a70;
+}
+
+/* Essay */
+.quiz-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    background: #15072f;
+    border: 1px solid #7b4cff;
+    color: white;
+    margin-top: 15px;
+}
+
+/* Back Button */
+#btnBackQuiz {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    background: #6a28ff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: white;
+    border: none;
+}

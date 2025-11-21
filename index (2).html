@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pembelajaran Pintar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="login">
+            <h1>🔐 Login Aplikasi Pembelajaran Pintar</h1>
+            <input type="email" id="email" placeholder="Masukkan Email" required>
+            <input type="password" id="password" placeholder="Masukkan Password" required>
+            <button onclick="login()">Masuk</button>
+        </div>
+
+        <!-- Selection Screen -->
+        <div id="selection" class="hidden">
+            <h2>🎯 Pilih Fitur</h2>
+            <button onclick="showQuiz()">📖 Pembelajaran Pintar Berbasis Quiz NoteBuddy</button>
+            <button onclick="showNotes()">📝 Catatan Pintar Anti Lupa MathGo</button>
+            <button onclick="showMath()">🧮 Latihan Matematika Interaktif</button>
+            <button class="logout-btn" onclick="logout()">🚪 Keluar</button>
+        </div>
+
+        <!-- Quiz Subject Selection -->
+        <div id="quiz-subject" class="hidden">
+            <h2>📚 Pilih Mata Pelajaran untuk Quiz</h2>
+            <button onclick="startQuiz('Matematika')">➕ Matematika</button>
+            <button onclick="startQuiz('IPA')">🔬 IPA</button>
+            <button onclick="startQuiz('IPS')">🌍 IPS</button>
+            <button onclick="startQuiz('Bahasa Inggris')">🇺🇸 Bahasa Inggris</button>
+            <button onclick="backToSelection()">⬅️ Kembali</button>
+            <button class="logout-btn" onclick="logout()">🚪 Keluar</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz" class="hidden">
+            <h2 id="subject-title">Quiz</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+            </div>
+            <p id="question-number">Soal 1 dari 5</p>
+            <div class="quiz-card" id="question-card">
+                <p id="question-text">Pertanyaan akan muncul di sini.</p>
+                <input type="text" id="answer-input" placeholder="Jawaban Anda">
+                <button onclick="submitAnswer()">Jawab</button>
+            </div>
+            <button onclick="backToSelection()">⬅️ Kembali</button>
+            <button class="logout-btn" onclick="logout()">🚪 Keluar</button>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div id="result" class="hidden">
+            <h2>🏆 Hasil Quiz</h2>
+            <p id="score">Skor: 0/5</p>
+            <p id="correct-incorrect">Benar: 0, Salah: 0</p>
+            <button onclick="restartQuiz()">🔄 Ulangi Quiz</button>
+            <button onclick="showNotes()">📝 Ke Catatan Pintar Anti Lupa MathGo</button>
+            <button onclick="showMath()">🧮 Ke Latihan Matematika Interaktif</button>
+            <button class="logout-btn" onclick="logout()">🚪 Keluar</button>
+        </div>
+
+        <!-- Notes Screen -->
+        <div id="notes" class="hidden">
+            <h2>📝 Catatan Pintar Anti Lupa MathGo</h2>
+            <textarea id="notes-text" placeholder="Tulis catatan Anda di sini..."></textarea>
+            <button onclick="saveNotes()">💾 Simpan Catatan</button>
+            <button onclick="backToSelection()">⬅️ Kembali</button>
+            <button class="logout-btn" onclick="logout()">🚪 Keluar</button>
+        </div>
+
+        <!-- Math Exercise Screen -->
+        <div id="math" class="hidden">
+            <h2>🧮 Latihan Matematika Interaktif</h2>
+            <div class="math-exercise">
+                <p>1. Berapa 2 + 3? <input type="number" id="math1"> <button onclick="checkMath(1, 5)">Cek</button> <span id="result1"></span></p>
+                <p>2. Berapa 10 - 4? <input type="number" id="math2"> <button onclick="checkMath(2, 6)">Cek</button> <span id="result2"></span></p>
+                <p>3. Berapa 3 x 4? <input type="number" id="math3"> <button onclick="checkMath(3, 12)">Cek</button> <span id="result3"></span></p>
+                <p>4. Berapa 20 / 5? <input type="number" id="math4"> <button onclick="checkMath(4, 4)">Cek</button> <span id="result4"></span></p>
+                <p>5. Berapa akar kuadrat dari 16? <input type="number" id="math5"> <button onclick="checkMath(5, 4)">Cek</button> <span id="result5"></span></p>
+            </div>
+            <button onclick="backToSelection()">⬅️ Kembali</button>
+            <button class="logout-btn" onclick="logout()">🚪 Keluar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
